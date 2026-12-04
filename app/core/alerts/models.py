@@ -338,10 +338,6 @@ class AlertRecord:
 
 # --- Helpers internos de avaliacao de templates -------------------------- #
 
-_SAFE_FORMAT_KEYS: frozenset[str] = frozenset(
-    {"target", "source", "event_type", "rule_id", "severity"}
-)
-
 
 def render_template(template: str, event: AlertEvent, rule: AlertRule) -> str:
     """Renderizar um template de titulo/descricao com valores do evento.
@@ -382,7 +378,7 @@ def _safe_format(template: str, values: Mapping[str, str]) -> str:
     """Formatar string com valores seguros, preservando chaves ausentes."""
     # Validar que o template nao contem chaves perigosas (format spec injection)
     # Permitindo apenas chaves alfanumericas + underscore.
-    if not re.fullmatch(r"[^{}]*(\{[a-zA-Z_][a-zA-Z0-9_]*\}[^{}]*)*", template):
+    if not re.fullmatch(r"[^{}]*({\{[a-zA-Z_][a-zA-Z0-9_]*\}[^{}]*)*", template):
         # Template com chaves invalidas -- retornar literal
         return template
     return template.format_map(_SafeDict(values))
