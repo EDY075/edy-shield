@@ -139,11 +139,3 @@ def hash_directory(
             results.append((None, exc))
 
     return results
-
-
-def _batch_summary(results: list[BatchResult]) -> dict[str, int]:
-    """Resumo executivo (interno) de um lote de resultados."""
-    total = len(results)
-    ok = sum(1 for r, e in results if e is None)
-    errs = total - ok
-    return {"total": total, "ok": ok, "errors": errs}
