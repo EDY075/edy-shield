@@ -85,7 +85,6 @@ class ConsoleChannel(BaseAlertChannel):
 
     def __init__(self, logger_name: str = "edyshield.alerts") -> None:
         self._logger = logging.getLogger(logger_name)
-        self._label = "ALERTA NOVO" if logger_name == "edyshield.alerts" else "UPDATE"
 
     def send(self, record: AlertRecord, is_update: bool = False) -> None:
         label = "ALERTA ATUALIZADO" if is_update else "ALERTA NOVO"
