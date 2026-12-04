@@ -28,7 +28,6 @@ from app.core.alerts.models import (
 from app.core.alerts.rules import OPERATORS, RuleRegistry, default_rules
 
 __all__ = [
-    "ENGINE_OPERATORS",
     "OPERATORS",
     "AlertAction",
     "AlertEngine",
