@@ -4,6 +4,8 @@
 
 Modern defensive security toolkit for file integrity, hash analysis and incident investigation.
 
+> **A fonte de telemetria no endpoint: prova integridade de arquivos e entrega eventos ao EDY SIEM — funciona sozinho, sem SIEM.**
+
 ![EDY Shield Banner](docs/screenshots/banner-edy-shield.png)
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
@@ -37,6 +39,18 @@ It solves a practical problem: small security teams and blue-team operators need
 - Durable SQLite outbox for optional EDY SIEM Event Contract v1 delivery
 - Safe EDY SIEM investigation handoff only after confirmed delivery
 - REST API for automation and integration
+
+---
+
+## EDY security ecosystem — onde este projeto se encaixa
+
+| Projeto | Pergunta que responde | Onde atua | Contínuo ou sob demanda? | Saída principal |
+| --- | --- | --- | --- | --- |
+| **EDY SIEM** | O que exige atenção agora, quem é o dono, qual o próximo passo? | Centro do SOC (servidor local) | Contínuo | Decision Queue, investigação, caso |
+| **EDY Shield** | Algum arquivo crítico mudou? | Endpoint (Windows/Linux/macOS) | Contínuo | Alerta de integridade + evento para o SIEM |
+| **EDY Sentinel** | Como está a postura deste host Windows? | Desktop Windows | Contínuo | Security Score explicável + detecções |
+| **EDY VERDICT** | Este alvo (repo, arquivo, app, URL) é confiável? | Bancada Windows, alvo autorizado | Sob demanda | Veredicto com cobertura e proveniência |
+| **EDY RECON** | O que existe sobre este alvo fora da nossa rede? | Externo (OSINT) | Sob demanda | Relatório de reconhecimento autorizado |
 
 ---
 
