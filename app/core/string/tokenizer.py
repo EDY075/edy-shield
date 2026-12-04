@@ -40,9 +40,7 @@ def tokenize_words(text: str) -> Iterator[str]:
             yield token
 
 
-def find_long_tokens(
-    text: str, min_length: int
-) -> Iterator[tuple[str, int, int]]:
+def find_long_tokens(text: str, min_length: int) -> Iterator[tuple[str, int, int]]:
     """Yield ``(token, start, end)`` para tokens com ``len >= min_length``.
 
     Útil para detectar strings muito longas (possível dado codificado).
