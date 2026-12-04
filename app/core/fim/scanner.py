@@ -25,7 +25,6 @@ from __future__ import annotations
 import os
 import posixpath
 import stat
-from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -291,8 +290,3 @@ def compare_baseline_snapshot(baseline: Baseline, snapshot: Snapshot) -> FimDiff
         unchanged=tuple(unchanged),
         ignored=tuple(sorted(set(snapshot.ignored))),
     )
-
-
-def _unique_sorted(values: Iterable[str]) -> tuple[str, ...]:
-    """Ordenar e deduplicar uma coleção de paths (helper de diff)."""
-    return tuple(sorted(set(values)))
