@@ -14,11 +14,11 @@ from collections.abc import Iterator
 def tokenize_lines(text: str) -> Iterator[str]:
     """Iterar sobre as linhas do texto (preservando separadores de fim de linha).
 
-    Usa ``splitlines()`` — trata ``\\n``, ``\\r\\n``, ``\\r`` e outras quebras
+    Usa ``splitlines()`` — trata ``\n``, ``\r\n``, ``\r`` e outras quebras
     Unicode sem retornar os separadores.
 
     Args:
-        text: Texto a tokenizar.
+        text: Texto a analisar.
 
     Yields:
         Cada linha do texto.
@@ -41,7 +41,7 @@ def tokenize_words(text: str) -> Iterator[str]:
 
 
 def find_long_tokens(
-    text: str, min_length: int, *, _line: int | None = None
+    text: str, min_length: int
 ) -> Iterator[tuple[str, int, int]]:
     """Yield ``(token, start, end)`` para tokens com ``len >= min_length``.
 
@@ -50,7 +50,6 @@ def find_long_tokens(
     Args:
         text: Texto a analisar.
         min_length: Comprimento mínimo do token para ser reportado.
-        line: Número da linha (1-based) para preencher nos matches.
 
     Yields:
         Tuplas ``(token, start, end)`` com posições no ``text``.
